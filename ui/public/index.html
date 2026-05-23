@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LocalStack Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brandLockup">
+        <div class="brandMark">LS</div>
+        <div>
+          <p class="eyebrow">Local AWS Control Plane</p>
+          <h1>LocalStack Dashboard</h1>
+        </div>
+      </div>
+      <div class="topActions">
+        <span class="livePill">
+          <span class="pulse" aria-hidden="true"></span>
+          Live
+        </span>
+        <button id="refreshButton" class="iconButton" type="button" title="Refresh data" aria-label="Refresh data">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="summaryGrid" aria-label="Resource summary">
+        <article class="summaryCard">
+          <div class="awsIconShell storageIcon">
+            <img src="/assets/aws/Arch_Amazon-Simple-Storage-Service_64.svg" alt="" />
+          </div>
+          <div>
+            <span class="label">Amazon S3</span>
+            <strong id="objectCount">0 objects</strong>
+            <small id="bucketSummary">Loading bucket</small>
+          </div>
+        </article>
+
+        <article class="summaryCard">
+          <div class="awsIconShell databaseIcon">
+            <img src="/assets/aws/Arch_Amazon-DynamoDB_64.svg" alt="" />
+          </div>
+          <div>
+            <span class="label">Amazon DynamoDB</span>
+            <strong id="studentCount">0 rows</strong>
+            <small id="tableSummary">Loading table</small>
+          </div>
+        </article>
+      </section>
+
+      <section class="statusBand" aria-label="LocalStack status">
+        <div>
+          <span class="label">Endpoint</span>
+          <strong id="endpoint">Loading</strong>
+        </div>
+        <div>
+          <span class="label">Edition</span>
+          <strong id="edition">Loading</strong>
+        </div>
+        <div>
+          <span class="label">License</span>
+          <strong id="license">Loading</strong>
+        </div>
+        <div>
+          <span class="label">Uptime</span>
+          <strong id="uptime">Loading</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panelHeader">
+            <div class="serviceTitle">
+              <div class="awsIconShell storageIcon compact">
+                <img src="/assets/aws/Arch_Amazon-Simple-Storage-Service_64.svg" alt="" />
+              </div>
+              <div>
+                <p class="eyebrow">Storage</p>
+                <h2>S3 Bucket</h2>
+              </div>
+            </div>
+            <span id="bucketName" class="resourceName">Loading</span>
+          </div>
+
+          <form id="objectForm" class="formRow">
+            <label>
+              <span>Object key</span>
+              <input id="objectKey" name="objectKey" value="hello-from-ui.txt" aria-label="S3 object key" />
+            </label>
+            <label>
+              <span>Content</span>
+              <input id="objectBody" name="objectBody" value="Bonjour from the UI" aria-label="S3 object content" />
+            </label>
+            <button type="submit">Upload</button>
+          </form>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Object</th>
+                  <th>Size</th>
+                  <th>Modified</th>
+                </tr>
+              </thead>
+              <tbody id="objectsBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panelHeader">
+            <div class="serviceTitle">
+              <div class="awsIconShell databaseIcon compact">
+                <img src="/assets/aws/Arch_Amazon-DynamoDB_64.svg" alt="" />
+              </div>
+              <div>
+                <p class="eyebrow">Database</p>
+                <h2>DynamoDB Table</h2>
+              </div>
+            </div>
+            <span id="tableName" class="resourceName">Loading</span>
+          </div>
+
+          <form id="studentForm" class="formRow twoColumn">
+            <label>
+              <span>Student ID</span>
+              <input id="studentId" name="studentId" value="S002" aria-label="Student ID" />
+            </label>
+            <button type="submit">Add Student</button>
+          </form>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>student_id</th>
+                </tr>
+              </thead>
+              <tbody id="studentsBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <p id="message" class="message" role="status"></p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

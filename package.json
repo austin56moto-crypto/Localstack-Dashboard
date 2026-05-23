@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "ui": "node ui/server.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+.env
+volume/
+
+.terraform/
+terraform/.terraform/
+
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+
+*.log
